@@ -3,8 +3,10 @@ The Hystrix Dashboard allows you to monitor Hystrix metrics in real time. Find m
 ###How to deploy hystrix-dashboard
 Pull docker image: "docker pull jiayan/hystrix-dashboard:latest". Or download war file from:   https://github.com/jiayanguo/Hystrix-Dashboard-Docker
 Then start server: "docker run -d -p 8080:8080 jiayan/hystrix-dashboard".
-If you want to enable Eureka feature. Create proxy server using nginx in the same host. And below config to `/etc/nginx/nginx.conf file.`
+If you want to enable Eureka feature. Create proxy server using nginx in the same host. And below config to `/etc/nginx/nginx.conf file.` 
+
     `location /eureka {`
+
      `resolver 8.8.8.8;`
      `proxy_set_header X-Forwarded-Host $host;`
      `proxy_set_header X-Forwarded-Server $host;`
@@ -13,6 +15,7 @@ If you want to enable Eureka feature. Create proxy server using nginx in the sam
 `client_max_body_size 32m;`
 `proxy_pass $arg_url;`
 `}`
+
 Restart nginx proxy server: /etc/init.d/nginx restart.
 ###How to Provide Hystrix-Stream
 Add below dependency to edge or middle server. Or use charter-starter 2.0.13 or later. Note: please use same version as hystrix core.
